@@ -84,7 +84,7 @@ jobs:
       run: |
         # Publish package (API key is passed via environment variable for security)
         dotnet nuget push ./nupkg/*.nupkg \
-          --source https://repo.evokerking.dev/repository/nuget-hosted/ \
+          --source https://repo.evokerking.dev/repository/nuget-hosted/index.json \
           --username admin \
           --api-key "$NUGET_API_KEY" \
           --skip-duplicate
