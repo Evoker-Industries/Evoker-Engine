@@ -78,16 +78,23 @@ jobs:
         echo "Created package:"
         ls -lh ./nupkg/
 
-    - name: Publish to NuGet repository
+    - name: Publish to Nexus
       env:
-        NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+        NEXUS_SOURCE: https://repo.evokerking.dev/repository/nuget-hosted/index.json
+        NEXUS_USERNAME: ${{ secrets.NEXUS_USERNAME }}
+        NEXUS_PASSWORD: ${{ secrets.NEXUS_PASSWORD }}
       run: |
-        # Publish package (API key is passed via environment variable for security)
+        dotnet nuget add source "$NEXUS_SOURCE" \
+          --name nexus \
+          --username "$NEXUS_USERNAME" \
+          --password "$NEXUS_PASSWORD" \
+          --store-password-in-clear-text \
+          --configfile "$RUNNER_TEMP/NuGet.Config"
+
         dotnet nuget push ./nupkg/*.nupkg \
-          --source https://repo.evokerking.dev/repository/nuget-hosted/index.json \
-          --username admin \
-          --api-key "$NUGET_API_KEY" \
-          --skip-duplicate
+          --source nexus \
+          --skip-duplicate \
+          --config-file "$RUNNER_TEMP/NuGet.Config"
         
         if [ $? -eq 0 ]; then
           echo "✓ Package published successfully or already exists"
