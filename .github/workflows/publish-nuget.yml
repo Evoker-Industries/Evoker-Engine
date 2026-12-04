@@ -84,6 +84,8 @@ jobs:
         NEXUS_USERNAME: ${{ secrets.NEXUS_USERNAME }}
         NEXUS_PASSWORD: ${{ secrets.NEXUS_PASSWORD }}
       run: |
+        printf '<configuration />\n' > "$RUNNER_TEMP/NuGet.Config"
+
         dotnet nuget add source "$NEXUS_SOURCE" \
           --name nexus \
           --username "$NEXUS_USERNAME" \
